@@ -5,6 +5,12 @@ The problems with writing parquet code so far:
  * It's hard to see working "write" sample code;
  * I did not find working "read" sample code.
 
+Also note [Incompatible schema for maps between hive and pig](https://github.com/Parquet/parquet-mr/issues/290)
+(seems also manifested as ([Error access the map data type column(parquet) in spark-sql](https://forums.databricks.com/questions/1152/error-access-the-map-data-type-columnparquet-in-sp.html))
+
+Relevant discussion: <https://groups.google.com/forum/#!topic/parquet-dev/zvbyepqL88M>
+
+
 ## LIST
 The following schema works (allows reading by Spark):
 
@@ -16,10 +22,6 @@ The following schema works (allows reading by Spark):
 			optional double maxValue;
 		}
 	}
-
-Also not https://github.com/Parquet/parquet-mr/issues/290 
-Incompatible schema for maps between hive and pig
-(seems also manifested as ([Error access the map data type column(parquet) in spark-sql](https://forums.databricks.com/questions/1152/error-access-the-map-data-type-columnparquet-in-sp.html))
 
 ## Write LIST sample code
 
