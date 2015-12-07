@@ -3,13 +3,14 @@ To work with HDFS just providing input and consuming output one can use NFS clie
 > sudo service nfs stop  
 > sudo hadoop portmap \&  
 > sudo hadoop nfs3 \&  
+
 In Windows SYSTEM32 run Admin command prompt with   
 > mount -o nolock nfs-hadoop-host:/data/user U:    
 
 Note that hadoop does not provide working portmap/nfs3-stop command, hadoop-daemon.sh etc does not work. Just sudo jps and kill -9 them.
 
 However I had 3 issues:  
-    1. User/Group ID that NFS supplies are not what Linux host knows. The access is denied with misleading "NFS request timeout". Solution: HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\ClientForNFS\CurrentVersion\Default change binary AnonymousUid and AnonymousGid to 502 / 504 or whatever Linux /etc/passwd has for hdfs / hadoop / your user. (Better way would be to use same LDAP server...)
-    Also, after this change a proper Windows service restart is needed and no, MMC / "Services" / "Restart" isn't a proper one. (Event ID: 16387 - Windows(R) failed a request to initialize the Network File System (NFS) redirector.) Use "nfsadmin client stop".    
+    1. User/Group ID that NFS supplies are not what Linux host knows. The access is denied with misleading "NFS request timeout". Solution: HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\ClientForNFS\CurrentVersion\Default change binary AnonymousUid and AnonymousGid to 502 / 504 or whatever Linux /etc/passwd has for hdfs / hadoop / your user. (Better way would be to use same LDAP server...)    
+    Also, after this change a proper Windows service restart is needed and no, MMC / "Services" / "Restart" isn't a proper one. (Event ID: 16387 - Windows(R) failed a request to initialize the Network File System (NFS) redirector.) Use `nfsadmin client stop`.    
     2. File operations fail and NFS server logs say "Please set dfs.namenode.accesstime.precision configuration parameter." Do set it.  
     3. When attempting to copy a file (file manager, copy, Cygwin cp) NFS operation fails saying "Operation not supported" set file size. No solution yet...
