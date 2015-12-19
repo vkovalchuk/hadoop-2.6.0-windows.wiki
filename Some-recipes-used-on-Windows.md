@@ -5,3 +5,5 @@
 * [Running YARN job](YARN-on-Windows-broken)
 
 * Running Spark job
+
+* [Ambari shows hosts status is "all services down" but they are running really](Ambari-host-services-down)
